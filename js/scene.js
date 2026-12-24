@@ -36,7 +36,7 @@ function layout(w,h,topV,navV){
   for(let i=0;i<8;i++)L.yard.push(portrait?{x:Math.round(w/2+(i%4-1.5)*(w-60)/3.4),y:L.line+(i>3?50:0)}:{x:Math.round(w/2+(i-3.5)*(w-120)/7.4),y:L.line});
   // đồ vật bấm được trên bàn
   const ty=tableY+Math.round(tableH*.46);
-  L.obj={book:{x:Math.round(w*(portrait?.17:.2)),y:ty},craft:{x:Math.round(w*(portrait?.44:.4)),y:ty},cat:{x:Math.round(w*(portrait?.68:.61)),y:ty},gacha:{x:Math.round(w*(portrait?.88:.8)),y:ty},potion:{x:Math.round(w*(portrait?.56:.71)),y:ty+(portrait?22:0)}};
+  L.obj={book:{x:Math.round(w*(portrait?.17:.2)),y:ty},craft:{x:Math.round(w*(portrait?.44:.4)),y:ty},cat:{x:Math.round(w*(portrait?.68:.61)),y:ty},gacha:{x:Math.round(w*(portrait?.88:.8)),y:ty},doll:{x:Math.round(w*(portrait?.3:.505)),y:ty+(portrait?22:2)},potion:{x:Math.round(w*(portrait?.56:.71)),y:ty+(portrait?22:0)}};
   return L;
 }
 /* ---- gỗ, gạch ---- */
@@ -182,6 +182,8 @@ function buildRoom(){
   {const {x,y}=o.book;shd(x,y+10,24);stamp(g,x-23,y-11,46,22,q=>{R(q,0,3,46,18,'#5fae9e');R(q,0,3,46,1,'#a9dccf');R(q,2,0,20,19,'#fffdf4');R(q,24,0,20,19,'#fffdf4');R(q,20,0,6,19,'#e6dcc8');R(q,22,0,2,19,'#c5b49c');for(let i=0;i<5;i++)R(q,28,4+i*3,13-(i*5%7),1,'#9aa3b8');R(q,28,1,8,2,'#f0907c');q.drawImage(plantSprite(P.lavender,3),15,20,28,46,3,1,17,17);R(q,38,0,3,22,'#f0907c');R(q,38,0,1,22,'#ffc3b4');});}
   // cối suribachi và chày gỗ
   {const {x,y}=o.craft;shd(x,y+11,16);stamp(g,x-17,y-23,36,37,q=>{ln(q,20,17,30,2,'#c98d54',4);ln(q,20,17,30,2,'#f6d3a0',1);disc(q,31,3,2,'#dda565');R(q,1,17,31,3,'#a9583c');R(q,1,17,31,1,'#d98a66');R(q,4,18,25,2,'#f2dcb8');for(let i=0;i<9;i++)R(q,5+i*2.6,17-(i%2),2,2,['#a98fdb','#7cc06a','#ffc94c'][i%3]);for(let j=0;j<14;j++){const u=15-j*j*.045;R(q,16.5-u,20+j,u*2,1,j<4?'#a9583c':'#f2dcb8');R(q,16.5-u,20+j,3,1,j<4?'#d98a66':'#fffaf0');R(q,13.5+u,20+j,3,1,j<4?'#7f3d2c':'#d3b48c');}R(q,9,34,15,2,'#d3b48c');});}
+  // hình nhân vải ngồi bên mép bàn
+  {const {x,y}=o.doll;shd(x,y+8,12);stamp(g,x-13,y-26,26,34,q=>{const v='#f3ddb8',d='#e8816f';R(q,8,26,4,6,v);R(q,14,26,4,6,v);R(q,7,30,6,3,'#8a5a48');R(q,13,30,6,3,'#8a5a48');for(let j=0;j<12;j++){const w=4+j*.42;R(q,13-w,14+j,w*2,1,j%7===5?'#c9574c':d);}R(q,3,18,5,4,'#f6c95a');ln(q,5,16,1,24,'#c9574c',3);ln(q,21,16,25,24,'#c9574c',3);disc(q,2,25,2,v);disc(q,24,25,2,v);disc(q,13,8,8,'#dcc39c');disc(q,12.4,7.2,7.2,v);for(let i=0;i<5;i++)q.fillRect(7+i*3,1+Math.abs(i-2),1,1);R(q,6,2,14,3,'#b5763c');R(q,5,4,3,6,'#b5763c');R(q,18,4,3,6,'#b5763c');R(q,10,0,6,3,'#e8816f');R(q,9,7,3,3,'#3a2a34');R(q,15,7,3,3,'#3a2a34');R(q,10,7,1,1,'#fffaf0');R(q,16,7,1,1,'#fffaf0');R(q,10,12,6,1,'#8a5a52');R(q,10,11,1,1,'#8a5a52');R(q,13,11,1,1,'#8a5a52');R(q,16,11,1,1,'#8a5a52');R(q,7,11,2,2,'#f2918c');R(q,18,11,2,2,'#f2918c');});}
   // gachapon
   {const {x,y}=o.gacha;shd(x,y+12,14);stamp(g,x-14,y-35,28,49,q=>{R(q,2,24,24,22,'#fffaf0');R(q,2,24,3,22,'#ffffff');R(q,22,24,4,22,'#d9d3da');R(q,2,24,24,3,'#e8585a');R(q,1,45,26,3,'#e8585a');R(q,1,45,26,1,'#ff9c90');R(q,7,29,14,8,'#ffd576');disc(q,14,33,2.6,'#fffaf0');R(q,13,31,2,5,'#e8585a');R(q,8,39,12,5,'#5b4a5a');R(q,3,4,22,20,'#c9ecf0');R(q,2,6,24,17,'#c9ecf0');R(q,4,5,2,16,'#ffffff');[[8,20,'#ff8fa3'],[14,21,'#ffd34c'],[20,20,'#7fb0f0'],[11,15,'#8fd37a'],[17,15,'#b99cf0'],[23,16,'#ffab5c'],[7,14,'#ffab5c']].forEach(([a,b,k])=>{disc(q,a,b,2.6,k);R(q,a-2,b,5,1,'#fffaf0');R(q,a-1,b-2,1,1,'#ffffff');});R(q,3,1,22,4,'#e8585a');R(q,3,1,22,1,'#ff9c90');R(q,10,0,8,2,'#ffd576');});}
   return c;

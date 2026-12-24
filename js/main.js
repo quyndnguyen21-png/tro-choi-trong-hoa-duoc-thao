@@ -136,10 +136,11 @@ for(const n of ['pointerup','pointercancel','lostpointercapture'])cv.addEventLis
 cv.addEventListener('pointerleave',()=>{if(!stroke)ptr.x=-99;});cv.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(uiOpen||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;const n=+e.key;if(n>0){const q=potSpots()[n-1];if(q){audioOn();ptr.x=q.x;ptr.y=q.y;const t=nextTool(q.o);t?work(q,t,1):info(q);}}});
 const info=q=>{const o=q.o;if(o.id)openPlant(o.id);};
-function objUnder(x,y){if(view!=='room')return null;for(const k in L.obj){const o=L.obj[k];if(k==='potion'&&!S.spells.speed&&!boosted())continue;if(Math.abs(x-o.x)<(k==='book'?25:k==='cat'?22:18)&&y>o.y-(k==='gacha'?36:20)&&y<o.y+16)return k;}return null;}
+function objUnder(x,y){if(view!=='room')return null;for(const k in L.obj){const o=L.obj[k];if(k==='potion'&&!S.spells.speed&&!boosted())continue;if(Math.abs(x-o.x)<(k==='book'?25:k==='cat'?22:k==='doll'?14:18)&&y>o.y-(k==='gacha'?36:20)&&y<o.y+16)return k;}return null;}
 function tapScene(x,y){
   const k=objUnder(x,y);if(k==='cat'){purrT=performance.now()+1800;sfx('purr');for(let i=0;i<5;i++)puff(x+Math.random()*16-8,y-10,0,-.35,26,'#ee6f7f',0,2);toast(CATSAY[Math.random()*CATSAY.length|0]);return;}
   if(k==='potion')return openPanel('craft','spell');
+  if(k==='doll')return openPanel('doll');
   if(k)return openPanel({book:'codex',craft:'craft',gacha:'gacha'}[k]);
   if(view==='yard'&&S.beds.length<12){const b=L.beds[S.beds.length];if(Math.abs(x-b.x)<b.w/2&&Math.abs(y-b.y+8)<14)return openPanel('shop','up');}
 }

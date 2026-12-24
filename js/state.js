@@ -4,7 +4,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 const newPot=()=>({s:0,u:0});
 const fresh0=()=>({v:1,t:0,born:now(),lv:1,xp:0,coins:40,seeds:{lavender:8},fresh:{},dry:{},prod:{},known:['lavender','chamomile'],made:[],
   pots:[newPot(),newPot(),newPot()],beds:[newPot()],hooks:[null,null,null],yard:[null,null,null,null],
-  held:'lavender',orders:[],orderT:0,spells:{},boost:0,gifts:[],gDay:'',streak:0,pity:0,starter:false,opt:{snd:1,mus:1,sky:'fast'},st:{h:0,c:0,sold:0,g:0,o:0}});
+  held:'lavender',orders:[],orderT:0,spells:{},boost:0,gifts:[],doll:{n:0,faint:0,dead:0,hurt:'',kinds:[],log:[]},gDay:'',streak:0,pity:0,starter:false,opt:{snd:1,mus:1,sky:'fast'},st:{h:0,c:0,sold:0,g:0,o:0}});
 let S=fresh0(), hadSave=false, dirty=false;
 let knownSet=new Set(S.known), madeSet=new Set();
 /* bỏ những gì không còn trong dữ liệu để bản lưu cũ luôn mở được */
@@ -18,6 +18,7 @@ function clean(o){
   s.pots=s.pots.map(x=>x&&(x.s<2||P[x.id])?x:newPot());s.beds=s.beds.map(x=>x&&(x.s<2||P[x.id])?x:newPot());
   s.hooks=s.hooks.map(x=>x&&P[x.id]?x:null);s.yard=s.yard.map(x=>x&&P[x.id]?x:null);s.orders=s.orders.filter(x=>M[x.m]);
   {const z={};for(const k in s.spells)if(SPELLS[k]&&s.spells[k]>0)z[k]=Math.floor(+s.spells[k])||0;s.spells=z;s.boost=+s.boost||0;if(!Array.isArray(s.gifts))s.gifts=[];}
+  {const d=fresh0().doll,q=Object.assign(d,s.doll&&typeof s.doll==='object'?s.doll:{});for(const k of ['n','faint','dead'])q[k]=Math.max(0,Math.floor(+q[k])||0);q.hurt=DEATH[q.hurt]||q.hurt==='liet'?q.hurt:'';q.kinds=[...new Set((Array.isArray(q.kinds)?q.kinds:[]).filter(x=>DEATH[x]))];q.log=(Array.isArray(q.log)?q.log:[]).slice(0,20).map(String);s.doll=q;}
   if(!P[s.held])s.held='lavender';s.lv=Math.max(1,Math.min(MAX_LEVEL,s.lv|0));s.coins=Math.max(0,Math.floor(+s.coins)||0);
   for(const p of PLANTS)if(p.lv&&p.lv<=s.lv&&!s.known.includes(p.id))s.known.push(p.id);
   return s;

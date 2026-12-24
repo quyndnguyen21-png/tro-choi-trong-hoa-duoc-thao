@@ -24,11 +24,11 @@ function hud(){$('lv').textContent=S.lv;$('coins').textContent=fmt(S.coins);cons
   $('nav').querySelector('[data-o=gacha]').classList.toggle('dot',S.gDay!==today());$('viewb').querySelector('i').outerHTML=ic(view==='room'?'garden':'home');$('viewt').textContent=view==='room'?'Ra vườn':'Vào bếp';paint($('viewb'));}
 /* ---- bảng ---- */
 const panel=$('panel'),body=$('pbody'),dlg=$('dlg'),dbody=$('dbody');let cur=null,tab=null,lim=36,F={q:'',f:'all',m:'all',ok:false,s:'val'},mix_={m:'tea',ids:[]},retFocus=null;
-const TITLES={codex:'Bách thảo',store:'Kho thảo mộc',craft:'Góc pha chế',shop:'Chợ phiên',gacha:'Máy hạt giống',order:'Đơn hàng xóm nhỏ',opt:'Cài đặt'};
-const TABS={store:[['prod','Thành phẩm'],['dry','Khô'],['fresh','Tươi'],['seeds','Hạt giống']],craft:[['book','Sách công thức'],['mix','Tự phối'],['spell','Bùa chú']],shop:[['seed','Mua hạt'],['new','Loài mới'],['up','Nâng cấp']]};
+const TITLES={codex:'Bách thảo',store:'Kho thảo mộc',craft:'Góc pha chế',shop:'Chợ phiên',gacha:'Máy hạt giống',order:'Đơn hàng xóm nhỏ',opt:'Cài đặt',doll:'Hình nhân vải'};
+const TABS={store:[['prod','Thành phẩm'],['dry','Khô'],['fresh','Tươi'],['seeds','Hạt giống']],craft:[['book','Sách công thức'],['mix','Tự phối'],['spell','Bùa chú'],['doll','Hình nhân']],shop:[['seed','Mua hạt'],['new','Loài mới'],['up','Nâng cấp']]};
 function setUI(){uiOpen=!panel.hidden||!dlg.hidden;document.body.classList.toggle('open',uiOpen);}
 function openPanel(n,t){audioOn();endStroke();if(!cur)retFocus=document.activeElement;cur=n;tab=t||(TABS[n]?TABS[n][0][0]:null);lim=36;F.q='';panel.hidden=false;$('ptitle').textContent=TITLES[n];draw(true);setUI();sfx('pop');$('pclose').focus({preventScroll:true});}
-function closePanel(){panel.hidden=true;cur=null;setUI();hud();hint();if(retFocus&&retFocus.focus)retFocus.focus({preventScroll:true});}
+function closePanel(){doll.run=null;doll.say='';panel.hidden=true;cur=null;setUI();hud();hint();if(retFocus&&retFocus.focus)retFocus.focus({preventScroll:true});}
 function openDlg(h,cls=''){endStroke();dbody.innerHTML=h;dlg.className=cls;dlg.hidden=false;paint(dbody);dbody.scrollTop=0;setUI();$('dclose').focus({preventScroll:true});}
 let onDlg=null;function closeDlg(){dlg.hidden=true;dbody.textContent='';const f=onDlg;onDlg=null;stopWork();setUI();if(f)f();else if(cur)draw();hud();hint();}
 const more=(n)=>n>lim?`<button class="wide" data-a="more">Xem thêm ${Math.min(36,n-lim)} / còn ${fmt(n-lim)}</button>`:'';
@@ -36,16 +36,16 @@ function draw(top){
   const T=TABS[cur];$('ptabs').innerHTML=T?T.map(([k,n])=>`<button data-a="tab" data-v="${k}" aria-pressed="${k===tab}">${n}</button>`).join(''):'';$('ptabs').hidden=!T;
   const y=body.scrollTop;body.innerHTML=VIEWS[cur]();paint(body);body.scrollTop=top?0:y;list();
 }
-function list(){const el=$('list');if(!el)return;el.innerHTML=(LISTS[cur+(tab||'')]||(()=>''))();paint(el);}
+function list(){const el=$('list');if(!el)return;el.innerHTML=(LISTS[cur+(tab||'')]||(()=>''))();paint(el);if($('dollc')&&!doll.raf)dollLoop();}
 const card=(p,extra,cls='')=>`<button class="card ${cls}" data-a="plant" data-v="${p.id}">${pic('p',p.id)}<b>${p.vn}</b><small>${p.en}</small>${rare(p)}${extra||''}</button>`;
 const tagOpts=()=>`<option value="all">Tất cả nhóm</option><optgroup label="Công dụng">${Object.entries(MED).map(([k,v])=>`<option value="m${k}">${v}</option>`).join('')}</optgroup><optgroup label="Ý nghĩa tâm linh">${Object.entries(SPI).map(([k,v])=>`<option value="s${k}">${v}</option>`).join('')}</optgroup>`;
 const hasTag=(p,f)=>f==='all'||(f[0]==='m'?p.med:p.spi).includes(f[1]);
 const VIEWS={
  codex:()=>`<p class="lead">Đã có hạt của <b>${knownSet.size}</b> trên ${PLANTS.length} loài. Chạm một loài để đọc ý nghĩa tâm linh, công dụng và lưu ý.</p><div class="filters"><input id="fq" type="search" placeholder="Tìm tên Việt, Anh hoặc Latin" aria-label="Tìm cây"><select id="ff" aria-label="Lọc theo nhóm">${tagOpts()}</select></div><div id="list" class="grid"></div>`,
  store:()=>tab==='prod'?`<div id="list" class="rows"></div>`:`<div id="list" class="rows"></div>`,
- craft:()=>tab==='book'?`<p class="lead">Sách có ${fmt(BOOK.length)} công thức, bạn đã làm <b>${fmt(madeSet.size)}</b>.</p><div class="filters"><input id="fq" type="search" placeholder="Tìm tên cây hoặc công thức" aria-label="Tìm công thức"><select id="fm" aria-label="Cách bào chế"><option value="all">Mọi cách bào chế</option><option value="classic">Bài cổ điển (${CLASSICS.length})</option>${METHODS.map(m=>`<option value="${m.id}">${m.n}${m.lv>S.lv?' (cấp '+m.lv+')':''}</option>`).join('')}</select><label class="chk"><input id="fok" type="checkbox"> Làm được ngay</label></div><div id="list" class="rows"></div>`:tab==='spell'?spellView():mixView(),
+ craft:()=>tab==='book'?`<p class="lead">Sách có ${fmt(BOOK.length)} công thức, bạn đã làm <b>${fmt(madeSet.size)}</b>.</p><div class="filters"><input id="fq" type="search" placeholder="Tìm tên cây hoặc công thức" aria-label="Tìm công thức"><select id="fm" aria-label="Cách bào chế"><option value="all">Mọi cách bào chế</option><option value="classic">Bài cổ điển (${CLASSICS.length})</option>${METHODS.map(m=>`<option value="${m.id}">${m.n}${m.lv>S.lv?' (cấp '+m.lv+')':''}</option>`).join('')}</select><label class="chk"><input id="fok" type="checkbox"> Làm được ngay</label></div><div id="list" class="rows"></div>`:tab==='spell'?spellView():tab==='doll'?dollView():mixView(),
  shop:()=>tab==='up'?upView():`<p class="lead">${tab==='seed'?'Hạt của các loài bạn đã mở khoá.':'Mua một lần để mở loài mới, kèm 3 hạt.'} Bạn có ${coin(S.coins)}</p><div id="list" class="rows"></div>`,
- gacha:gachaView,order:orderView,opt:optView
+ gacha:gachaView,order:orderView,opt:optView,doll:dollView
 };
 const LISTS={
  codex(){const q=norm(F.q),a=PLANTS.filter(p=>p.q.includes(q)&&hasTag(p,F.f)).sort((x,y)=>isKnown(y)-isKnown(x)||x.r-y.r||(x.lv||99)-(y.lv||99));return a.slice(0,lim).map(p=>card(p,isKnown(p)?`<em>${S.seeds[p.id]||0} hạt</em>`:`<em class="lk">${S.seeds[p.id]?S.seeds[p.id]+' hạt. ':''}${lockTxt(p)}</em>`,isKnown(p)||S.seeds[p.id]?'':'off')).join('')+more(a.length)||'<p class="empty">Không có loài nào khớp. Thử bớt chữ hoặc đổi nhóm.</p>';},
@@ -56,6 +56,7 @@ const LISTS={
    const st=b=>M[b.m].lv<=S.lv&&canMake(b.m,b.ids)>0?0:b.lvl<=S.lv&&b.ids.every(i=>knownSet.has(i))?1:2;a.forEach(b=>b.o=st(b));if(F.ok)a=a.filter(b=>b.o===0);a.sort((x,y)=>x.o-y.o||x.lvl-y.lvl);
    return (a.length?`<p class="cnt">${fmt(a.length)} công thức</p>`:'')+a.slice(0,lim).map(b=>`<button class="row rec ${b.o===2?'off':''}" data-a="recipe" data-v="${b.k}">${pic('m',b.k)}<span class="tx"><b>${recipeName(b)}</b><small>${THEME[b.tag]}. ${b.ids.map(i=>`${P[i].vn} ${have(i,'a')}/1`).join(', ')}</small></span><span class="end">${coin(valueOf(b.m,b.ids))}<small>${madeSet.has(b.k)?'đã làm':b.o===0?'làm được':b.o===2?(M[b.m].lv>S.lv?'cấp '+M[b.m].lv:'chưa mở loài'):'thiếu vị'}</small></span></button>`).join('')+more(a.length)||'<p class="empty">Chưa có công thức nào khớp. Trồng thêm, hoặc bỏ bớt bộ lọc.</p>';},
  shopseed(){const a=PLANTS.filter(isKnown).sort((x,y)=>x.r-y.r);return a.slice(0,lim).map(p=>row(pic('k',p.id),p.vn,time(p.grow)+', '+RARITY[p.r].n.toLowerCase(),S.seeds[p.id]||0,`<button data-a="plant" data-v="${p.id}">Tìm hiểu</button><button class="go" data-a="buy" data-v="${p.id}" ${S.coins<seedPrice(p)?'disabled':''}>${coin(seedPrice(p))}</button>`)).join('')+more(a.length);},
+ doll:dollList,craftdoll:dollList,
  shopnew(){const a=PLANTS.filter(p=>p.price&&!isKnown(p)).sort((x,y)=>x.price-y.price);return a.slice(0,lim).map(p=>row(pic('p',p.id),p.vn,p.en+', '+RARITY[p.r].n.toLowerCase(),'',`<button data-a="plant" data-v="${p.id}">Tìm hiểu</button><button class="go" data-a="unlock" data-v="${p.id}" ${S.coins<p.price?'disabled':''}>${coin(p.price)}</button>`)).join('')+more(a.length)||'<p class="empty">Bạn đã sưu tầm hết loài ở chợ.</p>';}
 };
 const ko=k=>{const [m,i]=k.split(':');return{k,m,ids:i.split('.')};},val=k=>{const o=ko(k);return valueOf(o.m,o.ids);};
@@ -179,6 +180,7 @@ const ACTS={
  hang(v){const a=view==='room'?S.hooks:S.yard;hang(a,dryI,v);closeDlg();sfx('seed');},
  hangall(){const a=view==='room'?S.hooks:S.yard;for(let i=0;i<a.length;i++)if(!a[i]){const f=Object.keys(S.fresh).sort((x,y)=>S.fresh[y]-S.fresh[x])[0];if(!f)break;hang(a,i,f);}closeDlg();sfx('seed');},
  make(v,d){startWork(v,+d.n);},stroke(){push(34);},mixadd(v){const i=mix_.ids.indexOf(v);if(i>=0)mix_.ids.splice(i,1);else if(mix_.ids.length<MIXMAX)mix_.ids.push(v);else toast('Cách này phối tối đa '+M[mix_.m].max+' vị');draw();},mixgo(){if(mix_.ids.length)openRecipe(keyOf(mix_.m,mix_.ids));},
+ dolltry:v=>dollTry(v),dollfix(){dollFix();},
  roll:v=>roll(v),cast(){if(castSpeed()){sfx('up');toast('Tốc Độ! Cây nở trong 40 giây, hiệu lực còn '+time(Math.ceil((S.boost-now())/1000)));closePanel();}},
  give(v,d){const o=S.orders[+d.i];if(!o||!S.prod[v]||!fits(o,v))return;const c=orderPay(v);inc(S.prod,v,-1);S.coins+=c;S.st.sold+=c;S.st.o++;S.orders[+d.i]=newOrder();sfx('coin');toast(o.who+' trả '+fmt(c)+' xu');const u=addXP(c*.12+6);re();levelUps(u);},
  skip(v,d){S.orders[+d.i]=newOrder();re();},seek(v,d){const o=S.orders[+d.i],pre=o.g==='m';openPanel('craft','book');F.m=o.any?'all':o.m;F.q=THEME[o.tag];$('fq').value=F.q;$('fm').value=F.m;list();},
