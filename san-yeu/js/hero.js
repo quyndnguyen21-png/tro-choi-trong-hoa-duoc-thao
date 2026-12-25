@@ -87,7 +87,7 @@ function drawHero(lk,act='idle',f=0,cv=null,bare=0){
   if(H===1||H===5||H===9)lock([[hx-5,hy-8],[hx-10.5,hy-2],[hx-10.5+w*.15,hy+(H===1?8:4)],[hx-6+w*.2,hy+(H===1?11:6)],[hx,hy+(H===1?9:6)],[hx+3,hy]]);
   if(H===0||H===8||H===6||H===3)lock([[hx-5,hy-8],[hx-10,hy-2],[hx-9,hy+4],[hx-10+w*.2,hy+8,1],[hx-5,hy+7],[hx-3,hy+9,1],[hx+1,hy+4]]);
 
-  const gun=lk.weapon===3;
+  const gun=lk.weapon>=3;
   arm(JF,far);
   leg(p.lF,p.kF,far,2);leg(p.lN,p.kN,0,-2);
   if(B===2){const a=on(-10,.95),b=on(-9,.02);const g=s.poly([[a[0]-5.5,a[1]-3],[a[0]+4,a[1]-3],[b[0]+3.5,b[1]+1],[b[0]-4,b[1]+1]],c.straw,{bev:6});
@@ -177,6 +177,7 @@ function weapon(s,k,h,a,c){
   if(k===1){s.cap(...q(-6,0),...q(3,0),1.4,1.4,c.k,{});for(let i=-5;i<3;i+=2)s.dot(...q(i,0),c.g,4);
     const g=s.blob([q(4,-1.5),q(16,-2.2),q(28,-1),q(35,2.4).concat(1),q(27,1.8),q(16,.9),q(4,1.7)],c.st,{bev:2.5});s.stroke(...q(5,.6),...q(30,1.2),(x,y)=>{s.tone(x,y,2,g);});s.ell(...q(3.6,0),1.4,3,c.g,{rot:-a+Math.PI/2});talisman(s,...q(9,0),Math.max(-.4,Math.min(.4,a-1.6)),8);}
   if(k===2){s.cap(...q(-7,0),...q(22,0),1.5,1.5,c.l,{});const g=s.poly([q(17,-9),q(27,-9),q(28,-7),q(28,7),q(27,9),q(17,9),q(16,7),q(16,-7)],'#8a90a4',{bev:4});s.poly([q(16,-5),q(28,-5),q(28,-3),q(16,-3)],c.g,{bev:2,line:0});s.poly([q(16,5),q(28,5),q(28,3),q(16,3)],c.g,{bev:2,line:0});const z=q(20,0);talisman(s,z[0],z[1]-3,0,8);}
+  if(k===4)bazooka(s,q,c);
   if(k===3){const z=1.57;s.poly([q(-3,2),q(1,-1.6),q(14,-2),q(14,1.4),q(3,2),q(0,6),q(-4,6)],c.l,{bev:3});const g=s.cap(...q(4,-2),...q(25,-2),1.7,1.5,c.st,{});s.cap(...q(24,-2),...q(26,-2),2.1,2.1,c.g,{});s.cap(...q(12,-2),...q(13,-2),2.2,2.2,c.g,{});s.dot(...q(4,-5),c.g,3);s.line(...q(3,-3),...q(5,-6),c.st,3);const t=q(17,0);talisman(s,t[0],t[1],0,7);}
 }
 

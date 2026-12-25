@@ -10,6 +10,7 @@ return{start,get mute(){return mute;},toggle(){mute=!mute;if(out)out.gain.value=
  geta(v=.12){tone(880+Math.random()*70,520,.06,v,'triangle');noise(.04,v,1900,3);},
  heart(v=.4){tone(62,38,.16,v);tone(54,34,.18,v*.7,'sine',.2);},
  hit(){noise(.1,.7,700,.7);tone(170,60,.12,.45,'square');},slash(){noise(.14,.4,3200,1.2);},gun(){noise(.22,.9,900,.4);tone(220,50,.16,.4,'square');},miss(){noise(.12,.14,1500,.8);},
+ phut(){noise(.5,.6,900,.6);noise(.7,.3,2600,.5,.05);tone(120,320,.35,.18,'sawtooth');},no(){noise(1,1,150,.4,0,'lowpass');noise(.4,.7,800,.4);tone(110,24,.9,.9);},vut(){noise(1.5,.55,1400,.4);tone(180,1500,1.4,.1,'sawtooth');tone(700,1700,1.2,.06,'triangle');},
  big(){noise(.6,1,220,.4,0,'lowpass');tone(140,28,.7,.8);tone(90,30,.5,.4,'square');},
  sting(){for(const f of [233,247,466,494,932,989])tone(f,f*1.04,1.1,.11,'sawtooth');noise(.5,.6,2600,.5);tone(70,40,1,.5);},
  creak(){tone(320,210,.5,.05,'sawtooth');},bell(){tone(1320,1310,1.5,.09);tone(2640,2610,.9,.04);tone(3520,3500,.5,.025);},
