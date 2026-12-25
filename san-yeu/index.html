@@ -1,30 +1,24 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>Săn yêu trên núi</title>
-<meta name="claude:search" content="Bản thảo đồ hoạ game pixel kiểu Nhật nhìn ngang: lên núi đêm săn yêu quái, đấm cho ngoan rồi bắt về làm culi. Người xem chơi thử một đoạn núi, tự thiết kế nhân vật (tóc, đồ mặc, phụ kiện, màu), xem 10 yêu quái mẫu trước và sau khi bị đấm. Yokai hunting side-scroller, pixel art character creator, monster taming action RPG.">
+<meta name="claude:search" content="Game pixel kinh dị hài nhìn ngang, nơi con quỷ mới là nạn nhân. Mỗi chap một con quỷ kể chuyện bằng giọng của nó, rồi gặp một nhân vật mắt đỏ lên núi đấm sưng đầu và thu tiền bảo kê. Có trốn tìm trong bóng tối, cảnh hù doạ, căn nhà để chế bùa, rèn vũ khí, thay đồ và bóc lột quỷ. Reverse horror yokai side-scroller, pixel art action game with crafting and dress-up.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=VT323&display=swap">
 <link rel="stylesheet" href="css/style.css"></head>
 <body>
-<header class="band top"><h1>Săn yêu trên núi</h1><p>Bản thảo đồ hoạ, chưa phải game hoàn chỉnh. Chơi thử đoạn núi dưới đây: đánh cho đầy thanh tuyệt chiêu rồi đấm phát chốt để quái ngoan.</p></header>
-<section id="stage" aria-label="Màn chơi thử">
- <canvas id="cv" role="img" aria-label="Núi đêm có trăng, cổng đền đỏ, nhân vật và yêu quái"></canvas>
- <div id="hud"><div class="bars"><span class="bar hp"><i id="hp"></i><em>Gan dạ</em></span><span class="bar pow"><i id="pow"></i><em id="powt">Tuyệt chiêu</em></span></div>
-  <div class="tools"><span class="chip" data-i="book"><b id="nbook">0/9</b></span><button type="button" id="bbag" class="chip" data-i="bag" aria-label="Ba lô" aria-expanded="false" aria-controls="bag"><b id="nbag">0</b></button></div></div>
- <div id="bag" hidden><h2>Ba lô</h2><ul id="bagl"></ul></div>
- <div id="toast" role="status"></div><p id="talk" hidden></p>
- <div id="pad"><div class="mv"><button type="button" id="bl" data-i="l" aria-label="Sang trái"></button><button type="button" id="br" data-i="r" aria-label="Sang phải"></button></div>
-  <div id="slots" role="group" aria-label="Thanh phòng thân"></div>
-  <div class="ac"><button type="button" id="bd" data-i="d" aria-label="Lướt"></button><button type="button" id="bj" data-i="j" aria-label="Nhảy"></button><button type="button" id="bh" data-i="h" aria-label="Đánh"></button></div></div>
-</section>
-<p class="band keys">Máy tính: ← → đi, Space nhảy (bấm hai lần để nhảy đôi), Shift lướt, J đánh, 1 đến 4 đổi vũ khí. Quái đã ngoan mà đấm tiếp thì rơi thêm nguyên liệu.</p>
-<section id="maker" class="band"><h2>Thiết kế nhân vật của m</h2><p>Đổi gì ở đây thì nhân vật trong màn chơi thử đổi theo, và lần sau mở lại vẫn còn.</p>
- <div class="mk"><div class="look"><canvas id="pv" width="128" height="100" role="img" aria-label="Nhân vật đang thiết kế"></canvas><div id="acts" class="row" role="group" aria-label="Động tác"></div><div class="row"><button type="button" id="rand">Ngẫu nhiên</button><button type="button" id="reset">Về mẫu gốc</button></div></div>
- <div class="pick"><div id="tabs" class="row" role="group" aria-label="Phần cần đổi"></div><div id="opts"></div><div id="cols"></div></div></div></section>
-<section id="book" class="band"><h2>Sổ yêu quái</h2><p>10 mẫu đầu tiên. Bấm vào con nào thì con đó ăn đấm.</p><div id="ylist"></div></section>
-<section id="plan" class="band"><div class="pl"><h2>Làm sao cho đủ hơn 300 con</h2><p>30 loài gốc, mỗi loài 10 bậc, thêm 12 trùm núi: tổng cộng 312 con. Bậc cao đổi màu, mọc thêm đồ, thêm chiêu và lì đòn hơn. 10 mẫu ở trên là 9 loài thường và 1 trùm, còn 21 loài và 11 trùm chưa vẽ.</p><div id="tiers"></div></div>
- <div class="pl"><h2>Một vòng chơi</h2><ol><li><b>Lên núi.</b> Quái không biết m là thợ săn nên cứ nhào ra doạ.</li><li><b>Đánh cho đầy tuyệt chiêu.</b> Đòn thường chỉ làm quái đuối, phải có phát chốt mới chịu ngoan.</li><li><b>Ghi vào sổ.</b> Con nào ngoan thì có tên trong sổ và nhận việc culi.</li><li><b>Bóc lột.</b> Lôi quái trong sổ ra hành để lấy nguyên liệu.</li><li><b>Chế đồ.</b> Làm bùa, dán lên vũ khí, rồi leo lên tầng núi khó hơn.</li></ol></div>
- <div class="pl"><h2>Vũ khí</h2><dl><div><dt>Tay không</dt><dd>Luôn có. Tầm ngắn, tuyệt chiêu đầy nhanh nhất.</dd></div><div><dt>Kiếm</dt><dd>Tầm vừa, chém trúng nhiều con. Bùa sắc: tơ nhện và sừng quỷ.</dd></div><div><dt>Búa</dt><dd>Chậm mà nặng, phá giáp. Bùa nặng: sừng quỷ và xương ngàn năm.</dd></div><div><dt>Súng</dt><dd>Tầm xa, phải nạp đạn. Bùa lửa: giấy đèn và lông quạ thần.</dd></div></dl><p>Vũ khí chưa dán bùa thì chém xuyên qua người quái. Hết bùa phải dán lá mới.</p></div>
-</section>
-<script src="js/pixel.js"></script><script src="js/hero.js"></script><script src="js/yokai.js"></script><script src="js/scene.js"></script><script src="js/demo.js"></script><script src="js/page.js"></script>
+<main id="stage" tabindex="-1">
+ <canvas id="cv" role="img" aria-label="Màn chơi"></canvas>
+ <div id="play" hidden>
+  <div id="hud"><button type="button" id="home" class="chip" data-i="home" aria-label="Về nhà" hidden></button><span></span><button type="button" id="snd" class="chip"></button><button type="button" id="bbag" class="chip" data-i="bag" aria-label="Ba lô"><b id="nbag">0</b></button></div>
+  <div id="toast" role="status"></div><p id="talk" class="tk" hidden></p><p id="rtalk" class="tk" hidden></p><p id="htalk" class="tk" hidden></p>
+  <button type="button" id="use" hidden>Mở</button>
+  <div id="pad"><div class="mv"><button type="button" id="bl" data-i="l" aria-label="Sang trái"></button><button type="button" id="br" data-i="r" aria-label="Sang phải"></button></div>
+   <div class="mid"><small id="ndan" hidden></small><div id="slots" role="group" aria-label="Thanh phòng thân" hidden></div></div>
+   <div class="ac"><button type="button" id="bd" data-i="d" aria-label="Lướt"></button><button type="button" id="bj" data-i="j" aria-label="Nhảy"></button><button type="button" id="bh" data-i="h" aria-label="Đánh"></button></div></div>
+ </div>
+ <section id="panel" role="dialog" aria-modal="true" aria-labelledby="pt" hidden><div class="box"><header><h2 id="pt"></h2><button type="button" id="pc" aria-label="Đóng">×</button></header><div id="pb"></div></div></section>
+ <section id="cap" hidden><div id="capt" aria-live="polite"></div><small>Chạm để bỏ qua</small></section>
+ <section id="title"><canvas id="tc" width="256" height="256" role="img" aria-label="Khuôn mặt cười mắt đỏ trong bóng tối"></canvas><div><h1>Săn yêu trên núi</h1><p>Trên núi có quỷ. Tội nghiệp tụi nó.</p><button type="button" id="go">Vào nhà</button><small>Có cảnh giật mình và tiếng động lớn. Máy tính: ← → đi, Space nhảy, Shift lướt, J đánh, E mở đồ.</small></div></section>
+</main>
+<script src="js/pixel.js"></script><script src="js/hero.js"></script><script src="js/yokai.js"></script><script src="js/scene.js"></script><script src="js/chap.js"></script><script src="js/sound.js"></script><script src="js/game.js"></script><script src="js/page.js"></script>
 </body></html>

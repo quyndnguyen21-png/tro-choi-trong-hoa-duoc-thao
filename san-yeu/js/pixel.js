@@ -1,7 +1,7 @@
 /* Bộ cọ pixel: mỗi hình là một khối có hướng sáng, tô bằng dải 6 sắc độ, viền đậm.
    Sáng chiếu từ trên bên trái. Sắc 0 dành cho nét viền giữa các khối. */
 const PX=(()=>{
-const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const hex=h=>h.length===4?[1,2,3].map(i=>parseInt(h[i]+h[i],16)):[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const toHex=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
 function hsl([r,g,b]){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,d=M-m;if(!d)return[0,0,l];
   const s=l>.5?d/(2-M-m):d/(M+m);return[(M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4)*60,s,l];}
@@ -76,10 +76,22 @@ class Spr{
     g.putImageData(im,0,0);return cv;
   }
 }
+/* bản phóng to: vẽ lại cùng một hình ở độ phân giải cao hơn, dùng cho cảnh áp sát mặt */
+class Zoom extends Spr{
+  constructor(w,h,k,ox,oy){super(w,h);this.k=k;this.ox=ox;this.oy=oy;}
+  p(x,y){return[(x-this.ox)*this.k,(y-this.oy)*this.k];}
+  ell(x,y,a,b,r,o){const q=this.p(x,y);return super.ell(q[0],q[1],a*this.k,b*this.k,r,o);}
+  cap(a,b,c,d,r0,r1,r,o){return super.cap(...this.p(a,b),...this.p(c,d),r0*this.k,r1*this.k,r,o);}
+  poly(p,r,o={}){return super.poly(p.map(q=>this.p(q[0],q[1])),r,{...o,bev:(o.bev||5)*this.k});}
+  dot(x,y,c,lv){const q=this.p(Math.floor(x),Math.floor(y));for(let j=0;j<this.k;j++)for(let i=0;i<this.k;i++)super.dot(q[0]+i,q[1]+j,c,lv);}
+  tone(){}
+  fold(x0,y0,x1,y1,d,g,bend=0){const a=this.p(x0,y0),b=this.p(x1,y1),w=Math.max(1,Math.round(this.k*.4)),seen=new Set(),nx=-(b[1]-a[1]),ny=b[0]-a[0],n=Math.hypot(nx,ny)||1;
+    this.stroke(...a,...b,(x,y,t)=>{const m=bend*this.k*4*t*(1-t)/n,e=Math.round(w*(1-Math.abs(t-.4)));for(let i=0;i<=e;i++){const X=Math.floor(x+nx*m)+i,Y=Math.floor(y+ny*m),z=X+Y*this.w;if(seen.has(z))continue;seen.add(z);super.tone(X,Y,Math.sign(d),g);}});}
+}
 function smooth(p,k=5){const n=p.length,o=[];for(let i=0;i<n;i++){const a=p[(i+n-1)%n],b=p[i],c=p[(i+1)%n],d=p[(i+2)%n];
   if(b[2]){o.push([b[0],b[1]]);} /* điểm có cờ 1 là góc nhọn */
   for(let j=b[2]?1:0;j<k;j++){const t=j/k,t2=t*t,t3=t2*t,A=b[2]?b:a,D=c[2]?c:d;o.push([0,1].map(q=>.5*(2*b[q]+(c[q]-A[q])*t+(2*A[q]-5*b[q]+4*c[q]-D[q])*t2+(3*b[q]-A[q]-3*c[q]+D[q])*t3)));}}
   return o;}
 const id=()=>gid++;
-return{setTint:t=>{tint=t?{...t,k:'|'+t.h+t.s+t.l}:null;},Spr,ramp,flat,hex,toHex,smooth,id};
+return{setTint:t=>{tint=t?{...t,k:'|'+t.h+t.s+t.l}:null;},Spr,Zoom,ramp,flat,hex,toHex,smooth,id};
 })();

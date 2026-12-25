@@ -3,8 +3,11 @@ const YK={W:120,H:112,X:60,Y:104};
 const TAU=Math.PI*2;
 const inkD='#22121f';
 /* mắt: hung thì xếch, ngoan thì chữ T khóc nhè */
+/* PANIC: quái đang hoảng, mắt trợn tròn con ngươi bé xíu */
+let PANIC=0;
 function eye(s,x,y,o={}){
   const {w=7,h=5,iris='#f2c23a',sl=1,bad=1,white='#fff3d6',lid=null}=o;x=Math.round(x);y=Math.round(y);
+  if(PANIC){const cx=x+w/2,cy=y+h/2,r=Math.max(3.4,w*.52);s.ell(cx,cy,r+1,r+1.4,inkD,{line:0,max:1});s.ell(cx,cy,r,r+.4,'#fff8ea',{line:0,min:3});s.dot(cx-1,cy,inkD);s.dot(cx,cy,inkD);s.dot(cx-1,cy+1,inkD);s.dot(cx,cy+1,inkD);return;}
   if(!bad){for(let i=0;i<w;i++)for(let j=0;j<2;j++)s.dot(x+i,y+j+(i===0||i===w-1?1:0),inkD);for(let j=2;j<h+5;j++){s.dot(x+1,y+j,'#9fdcff');s.dot(x+2,y+j,'#e4f7ff');if(w>5)s.dot(x+w-2,y+j,'#9fdcff');}return;}
   for(let i=-1;i<=w;i++){const t0=y+Math.round((sl>0?i:w-1-i)*.36),bot=y+h-(i<1||i>w-2?1:0);for(let j=t0-1;j<=bot;j++){const e=j===t0-1||i===-1||i===w||j===bot;s.dot(x+i,j,e?inkD:white);if(j===t0-1&&lid)s.dot(x+i,j-1,lid,1);}}
   const ix=x+Math.round(w*(o.look||.3)),iy=y+Math.floor(h*.45);for(let a=0;a<3;a++)for(let b=0;b<Math.min(3,h-2);b++)s.dot(ix+a,iy+b,iris);s.dot(ix+1,iy,inkD);s.dot(ix+1,iy+1,inkD);s.dot(ix,iy,'#ffffff');
@@ -221,7 +224,7 @@ const YOKAI=[
   /* vết nứt */
   const cr=a=>{for(let i=0;i<a.length-1;i++){s.fold(...a[i],...a[i+1],-3,sk);s.fold(a[i][0]+1,a[i][1],a[i+1][0]+1,a[i+1][1],1,sk);}};cr([[hx+8,hy-45],[hx+4,hy-35],[hx+11,hy-29],[hx+7,hy-19]]);cr([[hx+11,hy-29],[hx+20,hy-25]]);cr([[hx+40,hy-12],[hx+31,hy-9],[hx+27,hy-1]]);cr([[hx-34,hy-26],[hx-26,hy-24]]);
   /* hốc mắt */
-  for(const [x,r,q] of [[hx-21,11.5,0],[hx+12,13,-.1]]){s.ell(x,hy-2,r,r*.94,'#2a1626',{b:-.5});if(bad){const p=1+b*.12;s.ell(x-2,hy-1,5.6*p,5.6*p,PX.flat('#2f7fd0'),{line:0});s.ell(x-2,hy-1,3.8*p,3.8*p,PX.flat('#6fd0ff'),{line:0});s.ell(x-3,hy-2,1.8,1.8,PX.flat('#f2fdff'),{line:0});}else{s.map(x-5,hy-2,['..k.....k','.kk.....kk'],{});for(let j=0;j<18;j++){s.dot(x-2,hy+3+j,'#7fd0ff');s.dot(x-1,hy+3+j,'#c8f0ff');s.dot(x,hy+3+j,'#7fd0ff');}s.line(x-6,hy-1,x+4,hy-1,'#7fd0ff');}}
+  for(const [x,r,q] of [[hx-21,11.5,0],[hx+12,13,-.1]]){s.ell(x,hy-2,r,r*.94,'#2a1626',{b:-.5});if(bad){const p=1+b*.12;s.ell(x-2,hy-1,5.6*p,5.6*p,PX.flat('#2f7fd0'),{line:0});s.ell(x-2,hy-1,3.8*p,3.8*p,PX.flat('#6fd0ff'),{line:0});s.ell(x-3,hy-2,1.8,1.8,PX.flat('#f2fdff'),{line:0});}else if(PANIC){s.ell(x-1,hy-2,3,3,PX.flat('#c8f0ff'),{line:0});}else{for(let j=0;j<18;j++){s.dot(x-2,hy+3+j,'#7fd0ff');s.dot(x-1,hy+3+j,'#c8f0ff');s.dot(x,hy+3+j,'#7fd0ff');}s.line(x-6,hy-1,x+4,hy-1,'#7fd0ff');}}
   if(bad){s.poly([[hx-36,hy-17],[hx-12,hy-9],[hx-11,hy-4],[hx-35,hy-10]],c,{bev:4});s.poly([[hx+30,hy-20],[hx+2,hy-10],[hx+1,hy-5],[hx+31,hy-12]],c,{bev:4});}
   if(bad)for(const [x,q] of [[hx-31,0],[hx+27,.4]])flame(s,x,hy-12,17,t+q,['#2f7fd0','#5cb8f4','#c8f0ff'],.3);
   s.poly([[hx-9,hy+4],[hx-13,hy+14],[hx-8,hy+12],[hx-5,hy+15],[hx-1,hy+14]],'#2a1626',{bev:3,b:-.5});
@@ -233,10 +236,12 @@ const YOKAI=[
 ];
 /* bậc: đổi màu, thêm ma trơi rồi thêm vương miện sừng */
 const TIER={1:null,4:{h:150,s:.95,l:.92},7:{h:262,s:1,l:.8},10:{h:335,s:1.25,l:.62}};
-const CROWN={den:[60,30]};
-function drawYokai(k,f=0,bad=1,tier=1){PX.setTint(TIER[tier]);const d=typeof k==='string'?YOKAI.find(q=>q.id===k):k,s=new PX.Spr(d.W||YK.W,d.H||YK.H);d.draw(s,f/8,bad);
+const CROWN={den:[60,30],dudu:[60,24],meo:[34,46],quy:[52,16],kappa:[47,18],tuyet:[56,18],nhen:[38,50],chon:[52,22],thien:[57,12],xuong:[94,14]};
+/* mood: 1 hung hăng, 2 hoảng loạn, 0 đã ngoan */
+function drawYokai(k,f=0,mood=1,tier=1){const bad=mood===1?1:0;PANIC=mood===2?1:0;PX.setTint(TIER[tier]);const d=typeof k==='string'?YOKAI.find(q=>q.id===k):k,s=new PX.Spr(d.W||YK.W,d.H||YK.H);d.draw(s,f/8,bad);
   if(tier>=7)for(const [x,y,h] of [[14,84,17],[104,70,20],[24,46,13]])flame(s,x,y+Math.sin(f/8*TAU+x)*2,h,f/8+x*.1,tier>9?['#8a1626','#e8432e','#ffd27a']:undefined);
   if(tier>=10){const [x,y]=CROWN[d.id]||[60,20];for(const [a,l,h] of [[-15,-9,20],[-5,-2,15],[5,2,15],[15,9,20]])s.blob([[x+a-3.4,y+5],[x+a-2+l*.2,y-h*.5],[x+a+l,y-h,1],[x+a+2.6+l*.2,y-h*.45],[x+a+3.4,y+5]],PX.ramp('#e0ac48'),{bev:3});}
   PX.setTint(null);
+  if(PANIC){PANIC=0;const [x,y]=CROWN[d.id];for(const [a,b,q] of [[-22,14,0],[24,10,.5],[-16,2,.8]]){const Y=y+b+((f/8+q)%1)*10;s.poly([[x+a,Y-5],[x+a+3,Y+1],[x+a,Y+4],[x+a-3,Y+1]],'#9fdcff',{bev:2,min:3});}return s;}
   if(!bad){const T={den:[74,28],dudu:[72,24],meo:[44,42],quy:[56,6],kappa:[58,14],tuyet:[47,11],nhen:[46,44],chon:[42,14],thien:[62,8],xuong:[112,12]}[d.id];beaten(s,T[0],T[1],d.boss?2:1);}
   return s;}
