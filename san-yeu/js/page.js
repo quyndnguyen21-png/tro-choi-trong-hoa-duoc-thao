@@ -56,5 +56,4 @@ const plinth=(()=>{const s=new PX.Spr(128,20);s.ell(60,9,42,7,'#6d5a72',{});s.el
 let pt=0;const tick=t=>{requestAnimationFrame(tick);const pv=$('pv');if(!pv||$('panel').hidden||t-pt<60)return;pt=t;const n=KEYS[act];let f=Math.floor(t/1000*SP[act])%(act==='hit'?n+4:n);if(f>=n)f=n-1;const h=pc[act+f]||(pc[act+f]=drawHero(GAME.look(),act,f).canvas()),g=pv.getContext('2d');g.clearRect(0,0,128,100);g.drawImage(plinth,4,79);g.drawImage(h,8,act==='jump'?-21:-13);};requestAnimationFrame(tick);
 /* ---- mở đầu ---- */
 $('go').onclick=()=>{SND.start();SND.bell();$('title').hidden=true;$('play').hidden=false;GAME.goHome();$('stage').focus({preventScroll:true});};
-{const c=$('tc'),g=c.getContext('2d'),f=drawScare(GAME.look());g.drawImage(f,-46,-4);}
 }
