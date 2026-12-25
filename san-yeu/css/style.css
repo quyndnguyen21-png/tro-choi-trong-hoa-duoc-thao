@@ -35,3 +35,11 @@ button:active{transform:translateY(2px)}button:disabled{filter:saturate(.35) bri
 #go{font-size:30px;padding:8px 30px;min-height:54px;display:block;margin:0;background:var(--red);color:#fff6e0;box-shadow:inset 0 -4px #7a1a28,inset 0 2px #ff9c80,0 0 0 2px var(--edge)}
 #title small{position:absolute;left:0;right:0;bottom:12px;padding:0 16px;text-align:center;color:#f0dce0;font-size:14px}
 @media(max-width:700px){#title>div{text-align:center}#title h1{font-size:min(64px,15vw);max-width:none}#title p{font-size:min(24px,5.6vw)}#go{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);white-space:nowrap}#title small{bottom:16px}}
+.vung{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.vg{background:#5c2434;box-shadow:inset 0 0 0 2px #a84848,0 0 0 2px var(--edge)}.vg .sil{width:100%;height:104px}.vg .sil canvas{height:104px}.vg b{font-size:27px}.vg:disabled{filter:none;background:#33263e;box-shadow:inset 0 0 0 2px #5a4668,0 0 0 2px var(--edge)}.vg:disabled em{color:#c8b8cc}
+.danh{font:24px/1.2 var(--px);margin-bottom:14px}.danh b{color:#ffb08a;font-weight:400}.truy{background:#7a2a1c;margin-bottom:14px;box-shadow:inset 0 0 0 2px #ffb04a,0 0 0 2px var(--edge)}.truy b{color:#ffd27a}.tinh{cursor:default;font:22px/1 var(--px);margin-top:14px}
+.ci{flex:none;width:84px;height:80px;display:grid;place-items:center}.ci canvas{max-width:100%;max-height:100%}.culi .rt{gap:5px}.culi button{font-size:20px;padding:4px 10px}.cb{display:grid;gap:8px}.dau{margin:0 0 12px}.cuoi{margin-top:16px}.nhat{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}.nhat canvas{width:44px}
+.mau{display:flex;align-items:center;gap:8px;font-size:20px}.mau i{width:24px;height:24px;box-shadow:0 0 0 2px var(--edge)}.mau .cost{color:inherit}.mau .cost>span{color:inherit}.mau .cost canvas{width:22px}.kh .cost{justify-content:center}
+@media(max-width:700px){.vung{grid-template-columns:repeat(2,minmax(0,1fr))}.culi{align-items:start}.culi .rt{flex:1 1 calc(100% - 100px)}.culi .cb{flex:1 1 100%;grid-template-columns:1fr 1fr}#hud{gap:8px}}
+
+.kh canvas{max-width:100%;object-fit:contain}
+@media(max-width:700px){.culi .row{gap:6px}.culi .row button{flex:1 1 0;padding:4px 2px;font-size:19px}}
